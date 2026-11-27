@@ -18,6 +18,8 @@ const TYPES = [
   { id: "vendorpayment", name: "Vendor payments" },
   { id: "customerpayment", name: "Customer payments" },
   { id: "customerrefund", name: "Customer refunds" },
+  { id: "vendorcredit", name: "Vendor credits (bill allocation)" },
+  { id: "creditmemo", name: "Credit notes (invoice allocation)" },
   { id: "depositapplication", name: "Deposit applications" },
   { id: "journalentry", name: "Journal entries" }
 ];
@@ -228,6 +230,8 @@ const PAYMENT_TYPE_LABELS = {
   vendorpayment: "Vendor Payments",
   customerpayment: "Customer Payments",
   customerrefund: "Customer Refunds",
+  vendorcredit: "Vendor Credits",
+  creditmemo: "Credit Notes",
   depositapplication: "Deposit Applications",
   journalentry: "Journal Entries"
 };

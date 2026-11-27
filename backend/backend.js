@@ -45,6 +45,8 @@ const ALLOWED_PAYMENT_TYPES = new Set([
   "vendorpayment",
   "customerpayment",
   "customerrefund",
+  "vendorcredit",
+  "creditmemo",
   "depositapplication",
   "journalentry"
 ]);

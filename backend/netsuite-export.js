@@ -206,6 +206,8 @@ const RECORDTYPE_TO_TXTYPE = {
   vendorpayment: "VendPymt",
   customerpayment: "CustPymt",
   customerrefund: "CustRfnd",
+  vendorcredit: "VendCred",
+  creditmemo: "CustCred",
   customerdeposit: "CustDep",
   depositapplication: "DepAppl",
   journalentry: "Journal"
