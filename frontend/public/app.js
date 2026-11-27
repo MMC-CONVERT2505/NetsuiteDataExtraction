@@ -17,6 +17,7 @@ let authToken = localStorage.getItem("appAuthToken") || "";
 const TYPES = [
   { id: "vendorpayment", name: "Vendor payments" },
   { id: "customerpayment", name: "Customer payments" },
+  { id: "customerrefund", name: "Customer refunds" },
   { id: "depositapplication", name: "Deposit applications" },
   { id: "journalentry", name: "Journal entries" }
 ];
@@ -226,6 +227,7 @@ function daysBetween(a, b) {
 const PAYMENT_TYPE_LABELS = {
   vendorpayment: "Vendor Payments",
   customerpayment: "Customer Payments",
+  customerrefund: "Customer Refunds",
   depositapplication: "Deposit Applications",
   journalentry: "Journal Entries"
 };

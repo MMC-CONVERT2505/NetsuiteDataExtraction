@@ -44,6 +44,7 @@ const allowedOrigins = new Set([
 const ALLOWED_PAYMENT_TYPES = new Set([
   "vendorpayment",
   "customerpayment",
+  "customerrefund",
   "depositapplication",
   "journalentry"
 ]);

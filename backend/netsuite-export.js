@@ -205,6 +205,7 @@ const recordApiBase = `https://${ACCOUNT_ID}.suitetalk.api.netsuite.com/services
 const RECORDTYPE_TO_TXTYPE = {
   vendorpayment: "VendPymt",
   customerpayment: "CustPymt",
+  customerrefund: "CustRfnd",
   customerdeposit: "CustDep",
   depositapplication: "DepAppl",
   journalentry: "Journal"
