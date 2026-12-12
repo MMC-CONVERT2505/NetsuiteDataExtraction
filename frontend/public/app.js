@@ -875,6 +875,14 @@ async function pollJob(picked) {
   }
 }
 
+// The generic "failed" text hid the real cause. The job's own log already
+// says what happened, so surface the last error line from it.
+function realFailureReason(data) {
+  const lines = String((data.logs || []).join("")).split(/\r?\n/).reverse();
+  const hit = lines.find((l) => /\[(FATAL|ERROR)\]|HTTP [45]\d\d|INSUFFICIENT_PERMISSION/i.test(l));
+  return hit ? hit.trim().slice(0, 300) : "";
+}
+
 function finishRun(data) {
   // This browser's run is over — drop the jobId so a later refresh doesn't
   // try to reconnect to it (or, worse, to someone else's still-running job).
@@ -906,7 +914,7 @@ function finishRun(data) {
     $("#empty-title").textContent = "The extract didn't finish";
     $("#empty-text").textContent = Number(data.failedCount) > 0
       ? `${data.failedCount} record(s) failed to fetch after retries, and the run stopped. Try again — NetSuite's own rate limits are the usual cause.`
-      : "NetSuite closed the connection partway through. Try again with the same settings.";
+      : realFailureReason(data) || "The export stopped before finishing. Try again with the same settings.";
     renderRail(3, { allDone: true });
     return;
   }
