@@ -546,8 +546,12 @@ function renderSubs() {
 
   const status = $("#sub-status");
   if (!state.farms.length) {
-    status.className = "status";
-    status.textContent = "";
+    // An empty list with a warning means the lookup failed (permission, or a
+    // non-OneWorld account with no subsidiaries) — show why instead of a blank.
+    status.className = state.farmWarning ? "status err" : "status";
+    status.textContent = state.farmWarning
+      ? `No companies or locations loaded. ${state.farmWarning} You can still export everything with "All".`
+      : "This NetSuite account has no subsidiaries or locations — exports will include everything.";
     return;
   }
   // The export filters on transaction.subsidiary. If this list came from the
